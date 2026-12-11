@@ -1,0 +1,216 @@
+{
+  "chain_valid": true,
+  "event_count": 20,
+  "events": [
+    {
+      "event": "run_started",
+      "hash": "6d183ca5b51d2a5f8da13a2f3eb7b02b71ab72a496f49723fd4942ca95cd8615",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "run_id": "s4-crash",
+      "seq": 1,
+      "ts": "2026-12-10T07:38:59+00:00",
+      "workflow": "po-approval"
+    },
+    {
+      "attempt": 1,
+      "event": "step_started",
+      "hash": "e2ae7a6fc43f3fdb0c79f19ec7796bdfc890ab654d0cdc663418a4d3d07d4cc7",
+      "prev_hash": "6d183ca5b51d2a5f8da13a2f3eb7b02b71ab72a496f49723fd4942ca95cd8615",
+      "run_id": "s4-crash",
+      "seq": 2,
+      "step": "draft_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempt": 1,
+      "event": "step_succeeded",
+      "hash": "5cb6c5bd5eaa970905b6f6b37595c3e0e606b0cdcac99f9b56424b9430f2d6c9",
+      "prev_hash": "e2ae7a6fc43f3fdb0c79f19ec7796bdfc890ab654d0cdc663418a4d3d07d4cc7",
+      "run_id": "s4-crash",
+      "seq": 3,
+      "step": "draft_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempt": 1,
+      "event": "step_started",
+      "hash": "e4c956af4b3959e5c27fd1dd518232dc963120c0efa7d3ff8fb86cbf8f8bc6d5",
+      "prev_hash": "5cb6c5bd5eaa970905b6f6b37595c3e0e606b0cdcac99f9b56424b9430f2d6c9",
+      "run_id": "s4-crash",
+      "seq": 4,
+      "step": "validate_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempt": 1,
+      "error": "vendor credit check timed out; retrying",
+      "event": "step_failed",
+      "hash": "99036e4c4269ef184c4fd29fa82224defd4e6744c1b5bc3bdd8ca6f02dea7ecd",
+      "prev_hash": "e4c956af4b3959e5c27fd1dd518232dc963120c0efa7d3ff8fb86cbf8f8bc6d5",
+      "run_id": "s4-crash",
+      "seq": 5,
+      "step": "validate_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempt": 1,
+      "delay_seconds": 0.1,
+      "event": "step_retried",
+      "hash": "e802c9dd014e932e99b671d38f8a7eb7f1282a0114fd2b8f47ad9a5b3a1e0fe9",
+      "prev_hash": "99036e4c4269ef184c4fd29fa82224defd4e6744c1b5bc3bdd8ca6f02dea7ecd",
+      "run_id": "s4-crash",
+      "seq": 6,
+      "step": "validate_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempt": 2,
+      "event": "step_started",
+      "hash": "2457d7e133347d0c52ec3dc86ceb93357be4c1b246810823a0ee473708434707",
+      "prev_hash": "e802c9dd014e932e99b671d38f8a7eb7f1282a0114fd2b8f47ad9a5b3a1e0fe9",
+      "run_id": "s4-crash",
+      "seq": 7,
+      "step": "validate_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempt": 2,
+      "event": "step_succeeded",
+      "hash": "ef3cd4598320f422a692c95ca5ceff22414e32b273dbc545905337c84f3d8ed9",
+      "prev_hash": "2457d7e133347d0c52ec3dc86ceb93357be4c1b246810823a0ee473708434707",
+      "run_id": "s4-crash",
+      "seq": 8,
+      "step": "validate_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "action": "Issue PO-2026-1042 for $50,000 to Acme Office Supplies Ltd",
+      "event": "gate_requested",
+      "expires_at": "2026-12-10T07:53:59.574452Z",
+      "hash": "34134b0f2b4036be827b88ea69a370fc44f7d6fe9118dc42b48352cd0e74a663",
+      "prev_hash": "ef3cd4598320f422a692c95ca5ceff22414e32b273dbc545905337c84f3d8ed9",
+      "request_id": "apr-8e8257f7c92f",
+      "risk": "critical",
+      "run_id": "s4-crash",
+      "seq": 9,
+      "step": "issue_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "event": "run_paused",
+      "hash": "ea4e7e292ee9fb6120287a089a732ee9a36ac3ac70842cd42a65a70dc484aaec",
+      "prev_hash": "34134b0f2b4036be827b88ea69a370fc44f7d6fe9118dc42b48352cd0e74a663",
+      "request_id": "apr-8e8257f7c92f",
+      "run_id": "s4-crash",
+      "seq": 10,
+      "step": "issue_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "by": "nitish",
+      "event": "gate_approved",
+      "hash": "9c19a853406b91d8c5650f851fad2e048a12af89549d37ce7b74999ab80abd67",
+      "prev_hash": "ea4e7e292ee9fb6120287a089a732ee9a36ac3ac70842cd42a65a70dc484aaec",
+      "reason": "go ahead",
+      "request_id": "apr-8e8257f7c92f",
+      "run_id": "s4-crash",
+      "seq": 11,
+      "step": "issue_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "event": "gate_resumed",
+      "hash": "f1482eca3d36b8bd7befe69a75fc0909b11f1d1ee1615f3fb9c8fddd9fbe5fcd",
+      "prev_hash": "9c19a853406b91d8c5650f851fad2e048a12af89549d37ce7b74999ab80abd67",
+      "request_id": "apr-8e8257f7c92f",
+      "run_id": "s4-crash",
+      "seq": 12,
+      "step": "issue_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempt": 1,
+      "event": "step_started",
+      "hash": "622b79088ff866c51a91506910e6369a0abf69f0068264c18083533db65dadd7",
+      "prev_hash": "f1482eca3d36b8bd7befe69a75fc0909b11f1d1ee1615f3fb9c8fddd9fbe5fcd",
+      "run_id": "s4-crash",
+      "seq": 13,
+      "step": "issue_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempts": 1,
+      "event": "crash_detected",
+      "hash": "aa787fae8e026a6153b26f46f4bb2bfdd23122bcdebecd149862fa14fcaaf686",
+      "prev_hash": "622b79088ff866c51a91506910e6369a0abf69f0068264c18083533db65dadd7",
+      "run_id": "s4-crash",
+      "seq": 14,
+      "step": "issue_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "crashed_steps": [
+        "issue_po"
+      ],
+      "event": "run_resumed",
+      "hash": "6ea3f94ce0e354bfe7a8d2f776fcdfc63010b077d82eda9d90641a64a26a35fe",
+      "prev_hash": "aa787fae8e026a6153b26f46f4bb2bfdd23122bcdebecd149862fa14fcaaf686",
+      "run_id": "s4-crash",
+      "seq": 15,
+      "ts": "2026-12-10T07:38:59+00:00",
+      "workflow": "po-approval"
+    },
+    {
+      "attempt": 2,
+      "event": "step_started",
+      "hash": "cb80e97dc3561fc86edf2b2dee9b0207e25b2e5447d5bfb3bcd1b829c925e3ae",
+      "prev_hash": "6ea3f94ce0e354bfe7a8d2f776fcdfc63010b077d82eda9d90641a64a26a35fe",
+      "run_id": "s4-crash",
+      "seq": 16,
+      "step": "issue_po",
+      "ts": "2026-12-10T07:38:59+00:00"
+    },
+    {
+      "attempt": 2,
+      "event": "step_succeeded",
+      "hash": "c06a2175c57af2c81d50bc820b9631dc5d12ace3d9d6fd1233b8bace8539fab4",
+      "prev_hash": "cb80e97dc3561fc86edf2b2dee9b0207e25b2e5447d5bfb3bcd1b829c925e3ae",
+      "run_id": "s4-crash",
+      "seq": 17,
+      "step": "issue_po",
+      "ts": "2026-12-10T07:39:05+00:00"
+    },
+    {
+      "attempt": 1,
+      "event": "step_started",
+      "hash": "5f063af99456825fdbce7cbde28ec3c6819541cfb27a1c1614be304abec875e6",
+      "prev_hash": "c06a2175c57af2c81d50bc820b9631dc5d12ace3d9d6fd1233b8bace8539fab4",
+      "run_id": "s4-crash",
+      "seq": 18,
+      "step": "record_po",
+      "ts": "2026-12-10T07:39:05+00:00"
+    },
+    {
+      "attempt": 1,
+      "event": "step_succeeded",
+      "hash": "fc3b154d7c22a8e98824b9c1d4f6cd2a6c864c9a2c69ae87902bdab7c16b7986",
+      "prev_hash": "5f063af99456825fdbce7cbde28ec3c6819541cfb27a1c1614be304abec875e6",
+      "run_id": "s4-crash",
+      "seq": 19,
+      "step": "record_po",
+      "ts": "2026-12-10T07:39:05+00:00"
+    },
+    {
+      "event": "run_completed",
+      "hash": "d28edc5ffc032750e837f799167a38a6d0912a4596ce8e5ccfcb7f3408d4a41f",
+      "prev_hash": "fc3b154d7c22a8e98824b9c1d4f6cd2a6c864c9a2c69ae87902bdab7c16b7986",
+      "run_id": "s4-crash",
+      "seq": 20,
+      "ts": "2026-12-10T07:39:05+00:00"
+    }
+  ],
+  "exported_at": "2026-12-10T07:39:05+00:00",
+  "run_id": "s4-crash",
+  "verification_problems": [],
+  "workflow": "po-approval"
+}

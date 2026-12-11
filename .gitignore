@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+runs/
+inbox/
+mock-slack/
+mock-teams/
+demo/workspace/

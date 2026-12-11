@@ -1,0 +1,35 @@
+Async Temporal Approval Gate - demo
+Started: 2026-12-10T07:38:43+00:00 UTC
+Workflow: draft_po -> validate_po -> issue_po (GATED) -> record_po
+PO: PO-2026-1042, $50,000, Acme Office Supplies Ltd (synthetic).
+Primary channel: mock Slack. Escalation channel: mock Teams.
+Escalation approver: Priya Sharma, Finance Director.
+
+Scenario 1: approve
+  run: paused (paused at gate on step 'issue_po'; approval request apr-750a410950df)
+  after approval: completed ()
+  step attempts: {'draft_po': 1, 'issue_po': 1, 'record_po': 1, 'validate_po': 2}
+  trail events: 17
+  PASS: PO issued after approval, pre-gate steps ran once each.
+
+Scenario 2: deny
+  after denial: denied (denied by nitish: over budget this quarter)
+  PASS: run denied; issue_po and record_po never executed.
+
+Scenario 3: timeout, then escalate to a named human
+  first request apr-d78a3bf275cf on mock Slack; nobody decides.
+  after TTL expiry: paused (expired; escalated to Priya Sharma, Finance Director as apr-b19058363642)
+  escalated request apr-b19058363642 on mock Teams, addressed to Priya Sharma, Finance Director.
+  after escalated approval: completed ()
+  PASS: gate timed out, escalated to the named human, completed on approval.
+
+Scenario 4: crash mid-step (SIGKILL), then resume
+  start: paused: paused at gate on step 'issue_po'; approval request apr-8e8257f7c92f
+pending request: apr-8e8257f7c92f
+  SIGKILLed during issue_po (exit -9).
+  checkpoint parses after the kill; issue_po left running.
+  after resume in a fresh process: completed ()
+  step attempts: {'draft_po': 1, 'issue_po': 2, 'record_po': 1, 'validate_po': 2}
+  trail events: 20; chain valid: True.
+  exported trail as a single file: s4-crash-trail.json (20 events).
+  PASS: crash survived, resume completed, trail complete and exportable.
